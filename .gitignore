@@ -15,3 +15,15 @@ worker/.tmp-dist
 worker/.tmp-dev.log
 worker/.mf
 worker/.dev.vars
+
+# bluehall 하네스
+.idea/
+.vscode/
+*.swp
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+tmp/
