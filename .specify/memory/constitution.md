@@ -1,50 +1,35 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# oneone_minigolf Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Login-Free Play
+No accounts. A nickname and a character color are enough to enter the 3D clubhouse lobby. Communication is emoji only; there is no chat.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. 3-Hole MVP Scope
+This is a promotional and event web app: a 3D clubhouse lobby plus 3 holes of mini-golf. The coupon feature is excluded in the current version.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Real Physics
+Ball flight uses cannon-es simulation. Carry and total distances are measured by real physics in `npm run verify:physics`. Club recommendations follow the remaining distance and terrain (tee, fairway, rough, bunker, green).
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Realtime Sync, Graceful Degradation
+Cloudflare Workers / Durable Objects sync position, direction, emoji, and playroom movement across devices and tabs. Tabs in the same browser keep working even without the realtime server.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. No Audio Files
+Sound effects are synthesized in real time with Web Audio. No audio files are bundled.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### VI. Static Hosting Anywhere
+`base: ./` in `vite.config.ts` means `dist/` runs on any static host (GitHub Pages, S3, CDN) with no server routing.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Additional Constraints
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Vite + TypeScript + Three.js + cannon-es. Verification is per area with `npm run verify:*` (physics, sync, lobby, look, swing, gauge, relay, net). The graphics look toggle (Synty poly ↔ realistic PBR) switches the whole scene without reload, and the choice persists in `localStorage`.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+
+Muse/Pickle handle idea, MVP, and handover; on PC, agy develops, Claude verifies, and Codex assists — roles are preferences, not fixed assignments. Sessions start with `git fetch` and `git pull --ff-only` on the default branch; the PC and outside never work on the same branch at once. Commits are Conventional Commits in Korean imperative, with the body explaining why and the footer carrying the spec path. The lightweight track is the default; the full pipeline is for big features only.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other practices in this repository. Amendments require documentation and a `BREAKING CHANGE:` footer in the commit. All PRs and reviews must verify compliance; complexity must be justified. Runtime guidance lives in `CLAUDE.md` and `docs/agents.md`.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-10 | **Last Amended**: 2026-12-10
